@@ -36,7 +36,6 @@ dependencies:
   cupertino_icons: ^1.0.8
   google_fonts:
   font_awesome_flutter:
-  flutter_social_button:
   flutter_bloc:
   http: ^1.7.0
   uuid: ^4.7.0
