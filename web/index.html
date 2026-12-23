@@ -12,18 +12,19 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="lytis">
 
+  <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
+
   <style>
     :root {
       --vdk-bubble-width: 400px;
       --vdk-bubble-height: 500px;
     }
-  
-    /* Match the first chatbot's font */
+
     .vdk-edge-view,
     .vdk-edge-view * {
       font-family: Arial, sans-serif !important;
     }
-  
+
     @media (max-width: 599px) {
       :root {
         --vdk-bubble-width: calc(100vw - 30px);
@@ -32,16 +33,10 @@
     }
   </style>
 
-  <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
-
-  <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js">
-  </script>
-
+  <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
 </head>
 
 <body>
-
-  <div id="edge-chat"></div>
 
   <script>
     fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/2e1e1a83-43b5-4d4e-b09d-508ec7c4162f/config")
