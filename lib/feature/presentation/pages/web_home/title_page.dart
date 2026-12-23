@@ -72,35 +72,40 @@ class _TitlePageState extends State<TitlePage> {
           SizedBox(width: context.width * 0.02),
         ],
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            SizedBox(
-              height: context.height * 0.8,
-              key: homeKey,
-              child: HomePage(),
+      body: Stack(
+        children: [
+          SingleChildScrollView(
+            child: Column(
+              children: [
+                SizedBox(
+                  height: context.height * 0.8,
+                  key: homeKey,
+                  child: HomePage(),
+                ),
+                SizedBox(
+                  key: aboutKey,
+                  height: context.height * 0.8,
+                  width: double.infinity,
+                  child: AboutPage(),
+                ),
+                SizedBox(
+                  key: servicesKey,
+                  height: context.height * 1.42,
+                  width: double.infinity,
+                  child: ServicesPage(),
+                ),
+                SizedBox(
+                  key: contactKey,
+                  height: context.height * 0.8,
+                  width: double.infinity,
+                  child: ContactPage(),
+                ),
+                SizedBox(child: FooterPage()),
+              ],
             ),
-            SizedBox(
-              key: aboutKey,
-              height: context.height * 0.8,
-              width: double.infinity,
-              child: AboutPage(),
-            ),
-            SizedBox(
-              key: servicesKey,
-              height: context.height * 1.42,
-              width: double.infinity,
-              child: ServicesPage(),
-            ),
-            SizedBox(
-              key: contactKey,
-              height: context.height * 0.8,
-              width: double.infinity,
-              child: ContactPage(),
-            ),
-            SizedBox(child: FooterPage()),
-          ],
-        ),
+          ),
+          //Positioned(right: 25, bottom: 25, child: Chatbot()),
+        ],
       ),
     );
   }
@@ -129,9 +134,7 @@ class _BuildMenuState extends State<BuildMenu> {
       create: (context) => TitleBloc(),
       child: BlocBuilder<TitleBloc, TitleState>(
         builder: (context, state) {
-          if(state is TitleHover){
-            
-          }
+          if (state is TitleHover) {}
           return MouseRegion(
             onEnter: (event) {
               context.read<TitleBloc>().add(TitleHoverEvent());
@@ -146,7 +149,10 @@ class _BuildMenuState extends State<BuildMenu> {
               child: Text(
                 widget.text,
                 style: GoogleFonts.roboto(
-                  color: context.read<TitleBloc>().isHover ? Colors.black : Colors.white,
+                  color:
+                      context.read<TitleBloc>().isHover
+                          ? Colors.black
+                          : Colors.white,
                   fontSize: context.width * 0.013,
                   fontWeight: FontWeight.w500,
                   decoration: TextDecoration.none,
